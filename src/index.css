@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-surface text-navy-500 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 0% -10%, rgba(31, 143, 255, 0.10), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(255, 107, 74, 0.10), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 80% 100%, rgba(15, 118, 110, 0.08), transparent 50%);
+    background-attachment: fixed;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #C9D6E3 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: #C9D6E3;
+    border-radius: 4px;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #93AEC9;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white/95 rounded-2xl shadow-card border border-white;
+  }
+  .card-hover {
+    @apply bg-white/95 rounded-2xl shadow-card border border-white transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  .card-interactive {
+    @apply bg-white/95 rounded-2xl shadow-card border border-white transition-all duration-200 hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn text-white px-5 py-2.5 active:scale-[0.98];
+    background-image: linear-gradient(135deg, #0f766e 0%, #1f8fff 55%, #6d5ef7 130%);
+    box-shadow: 0 10px 24px -10px rgba(31, 143, 255, 0.7);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+  }
+  .btn-accent {
+    @apply btn text-white px-5 py-2.5 active:scale-[0.98];
+    background-image: linear-gradient(135deg, #ff6b4a, #ff8a66);
+    box-shadow: 0 12px 28px -12px rgba(255, 107, 74, 0.85);
+  }
+  .btn-accent:hover {
+    filter: brightness(1.06);
+  }
+  .btn-secondary {
+    @apply btn bg-white text-navy-500 border border-navy-100 px-5 py-2.5 hover:border-sky-400 hover:text-sky-600 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-navy-500 px-3 py-2 hover:bg-navy-50;
+  }
+  .btn-danger {
+    @apply btn bg-danger-500 text-white px-5 py-2.5 hover:bg-danger-600 active:scale-[0.98];
+  }
+  .input {
+    @apply w-full bg-white border border-navy-100 rounded-xl px-4 py-2.5 text-navy-500 placeholder:text-navy-200 focus:outline-none focus:ring-2 focus:ring-teal-300 focus:border-teal-400 transition-all;
+  }
+  .label {
+    @apply block text-sm font-semibold text-navy-500 mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold;
+  }
+  .section-title {
+    @apply text-xl font-bold text-navy-500;
+  }
+  .kicker {
+    @apply text-[11px] font-bold uppercase tracking-[0.14em] text-navy-200;
+  }
+  .nav-item {
+    @apply relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-full {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body {
+    background: white !important;
+  }
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #e5e7eb !important;
+  }
+}
